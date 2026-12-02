@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101219">
+  <meta name="description" content="SWISH 20: Ein Tap, ein Wurf, 20 Sekunden. Triff die Zone, baue deine Serie auf und knacke deinen persönlichen Bestwert. Ohne Anmeldung.">
+  <title>SWISH 20 · NBC Baskets</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./css/swish20.css">
+  <script defer src="./js/swish20-core.js"></script>
+  <script defer src="./js/swish20-ui.js"></script>
+</head>
+<body>
+  <main class="swish-app" id="swish-app" data-state="ready" aria-labelledby="game-title">
+    <header class="masthead">
+      <a class="club" href="https://nbc-nordhorn.de/" target="_top" aria-label="Zur NBC-Baskets-Homepage">NBC <span>BASKETS</span></a>
+      <span class="edition">COURTSIDE ARCADE <i aria-hidden="true"></i></span>
+    </header>
+    <div class="title-row">
+      <h1 id="game-title">SWISH<span>20</span><em aria-hidden="true">.</em></h1>
+      <p>Ein Tap. Ein Wurf.<br><strong>Dein nächster Rekord.</strong></p>
+    </div>
+    <section class="scoreboard" aria-label="Spielstand">
+      <dl>
+        <div class="points"><dt>PUNKTE</dt><dd id="score">0</dd></div>
+        <div class="seconds"><dt>ZEIT</dt><dd><span id="clock" role="timer" aria-live="off">20</span><small>s</small></dd></div>
+        <div class="record"><dt>DEIN BESTWERT</dt><dd id="best">0</dd></div>
+      </dl>
+      <div class="time-track" aria-hidden="true"><span id="time-fill"></span></div>
+    </section>
+    <button id="court" class="court" type="button" aria-label="SWISH 20 starten. 20 Sekunden Basketball." aria-describedby="control-hint">
+      <canvas id="game-canvas" aria-hidden="true"></canvas>
+      <span class="round-overlay" id="round-overlay">
+        <span class="overlay-kicker" id="overlay-kicker">20 SEKUNDEN. DEIN COURT.</span>
+        <span class="overlay-title" id="overlay-title">BEREIT FÜR<br>DEN NÄCHSTEN?</span>
+        <span class="overlay-sub" id="overlay-sub">Triff die Zone. Halte die Serie.</span>
+        <span class="play-pill" id="play-label">SPIELEN <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="m4 2 9 6-9 6z"/></svg></span>
+      </span>
+      <span class="court-hud" aria-hidden="true"><span id="heat">ONE TAP BASKETBALL</span><span id="hit-count">0 / 0</span></span>
+      <span class="shot-prompt" id="shot-prompt" hidden aria-hidden="true">WURF!</span>
+    </button>
+    <div class="feedback-row"><p id="feedback" role="status" aria-live="polite" aria-atomic="true">Ein guter Wurf reicht für den Anfang.</p><span id="combo" aria-label="Multiplikator">×1</span></div>
+    <footer class="game-footer"><span id="control-hint">Tippe, wenn der Ball in der Zone ist.</span><span id="save-note">Bestwert nur in deinem Browser.</span></footer>
+    <noscript>Für dieses Spiel muss JavaScript aktiviert sein.</noscript>
+  </main>
+</body>
+</html>
