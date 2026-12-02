@@ -285,6 +285,7 @@
     </style>
 <link rel="stylesheet" href="./css/cookie-consent.css">
 <link rel="stylesheet" href="./css/hall-of-fame.css">
+    <link rel="stylesheet" href="./css/home-hero.css?v=photo-1">
 </head>
 <body class="relative font-sans antialiased text-[#1a1a2e] bg-[#f8f9fa]">
 
@@ -370,8 +371,8 @@
 
     <main id="main-content">
 
-        <header class="relative h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-white via-[#f8f9fa] to-[#eef1f6]">
-            <div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_20%,rgba(242,114,44,0.12),transparent_34%),radial-gradient(circle_at_82%_72%,rgba(116,87,163,0.12),transparent_32%)]"></div>
+        <header id="home-photo-hero" class="relative h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-white via-[#f8f9fa] to-[#eef1f6]">
+            <img class="hero-photo" src="./images/home-hero-original.jpg" width="1280" height="1600" alt="" fetchpriority="high"><div class="hero-shade" aria-hidden="true"></div>
 
             <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-12">
                 <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 border border-nbc-orange/30 rounded-full bg-nbc-orange/10 backdrop-blur-sm">
@@ -396,7 +397,7 @@
                     </a>
                 </div>
             </div>
-        </header>
+        <span class="hero-credit">© philippheils.jpg</span></header>
 
         <section id="about" class="py-24 bg-[#f8f9fa] border-t border-[#e0e0e5]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

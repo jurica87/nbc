@@ -18,6 +18,25 @@ class Elements(HTMLParser):
 
 
 class HomepageTests(unittest.TestCase):
+    def test_hero_photo_preserves_existing_centered_content(self):
+        html = (ROOT / 'index.html').read_text()
+        hero = re.search(r'<header\b[^>]*id="home-photo-hero"[^>]*>.*?</header>', html, re.S)
+        self.assertIsNotNone(hero, 'Show the approved photo behind the existing Game On hero')
+        assert hero is not None
+        elements = Elements(hero.group()).tags
+        photo = [a for tag, a in elements if tag == 'img' and a.get('class') == 'hero-photo']
+        self.assertEqual(len(photo), 1)
+        self.assertEqual(photo[0]['src'], './images/home-hero-original.jpg')
+        self.assertEqual(photo[0]['alt'], '')
+        self.assertEqual(photo[0].get('fetchpriority'), 'high')
+        self.assertTrue((ROOT / photo[0]['src']).is_file())
+        self.assertIn('text-center px-4 max-w-5xl mx-auto mt-12', hero.group())
+        self.assertIn('GAME <span', hero.group())
+        self.assertIn('© philippheils.jpg', hero.group())
+        links = [a.get('href') for tag, a in elements if tag == 'a']
+        self.assertEqual(links, ['#teams', './Probetraining.html'])
+        self.assertIn('./css/home-hero.css?v=photo-1', html)
+
     def test_camp_is_a_direct_desktop_link_and_first_mobile_item(self):
         html = (ROOT / 'index.html').read_text()
         nav = re.search(r'<nav\b.*?</nav>', html, re.S)
