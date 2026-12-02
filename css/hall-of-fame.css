@@ -63,6 +63,13 @@
     background: #fff1cc;
     box-shadow: 0 0 10px 3px #ffdc8c88, 0 16px 42px 18px #eaca8138;
 }
+#erfolge .display-case__documents {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    gap: 12px;
+}
+#erfolge .display-case__documents .display-case__photo { min-width: 0; }
 #erfolge .display-case__photo {
     position: relative;
     z-index: 1;

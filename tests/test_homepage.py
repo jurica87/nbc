@@ -70,13 +70,20 @@ class HomepageTests(unittest.TestCase):
             self.assertIn(phrase, entry)
         self.assertIn('display-case__exhibit', entry)
         tags = Elements(entry).tags
-        photo = next(a for t, a in tags if t == 'img')
-        self.assertEqual(photo['src'], './images/simon-sperling-ehrenamtspass-2027-original.jpg')
-        self.assertIn('object-contain', photo['class'])
-        self.assertEqual(photo.get('loading'), 'lazy')
-        self.assertIn(photo['src'], [a.get('href') for t, a in tags if t == 'a'])
-        self.assertTrue((ROOT / photo['src']).is_file())
-        self.assertIn('./css/hall-of-fame.css?v=honours-2026', html)
+        photos = [a for t, a in tags if t == 'img']
+        self.assertEqual(len(photos), 2, 'Keep both supplied certificates together in the same exhibit')
+        self.assertEqual({a['src'] for a in photos}, {
+            './images/simon-sperling-ehrenamtspass-2027-original.jpg',
+            './images/simon-sperling-vereinsheld-2026-original.jpg'})
+        for photo in photos:
+            self.assertIn('object-contain', photo['class'])
+            self.assertEqual(photo.get('loading'), 'lazy')
+            self.assertIn(photo['src'], [a.get('href') for t, a in tags if t == 'a'])
+            self.assertTrue((ROOT / photo['src']).is_file())
+        self.assertIn('13. November 2026', entry)
+        self.assertIn('Vereinsheld 2026', entry)
+        self.assertIn('display-case__documents', entry)
+        self.assertIn('./css/hall-of-fame.css?v=honours-certificates-2026', html)
 
     def test_achievements_are_exhibits_in_a_shared_display_cabinet(self):
         html = (ROOT / 'index.html').read_text()
@@ -125,7 +132,7 @@ class HomepageTests(unittest.TestCase):
         elements = Elements(section).tags
         self.assertEqual(sum(tag == 'article' for tag, _ in elements), 4)
         images = [attrs for tag, attrs in elements if tag == 'img']
-        self.assertEqual(len(images), 4)
+        self.assertEqual(len(images), 5)
         links = [attrs['href'] for tag, attrs in elements if tag == 'a']
         for image in images:
             self.assertTrue(image.get('alt'))
