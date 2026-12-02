@@ -18,6 +18,29 @@ class Elements(HTMLParser):
 
 
 class HomepageTests(unittest.TestCase):
+    def test_camp_is_a_direct_desktop_link_and_first_mobile_item(self):
+        html = (ROOT / 'index.html').read_text()
+        nav = re.search(r'<nav\b.*?</nav>', html, re.S)
+        assert nav is not None
+        links = {a.get('id'): a for tag, a in Elements(nav.group()).tags if tag == 'a' and a.get('id')}
+        self.assertIn('nav-camp', links, 'Camp needs its own top-level desktop navigation link')
+        self.assertIn('mobile-camp', links, 'Camp needs an immediately visible mobile menu entry')
+        self.assertEqual(links['nav-camp']['href'], './Camp2027.html')
+        self.assertEqual(links['mobile-camp']['href'], './Camp2027.html')
+        self.assertEqual(links['mobile-camp'].get('onclick'), 'closeMenu()')
+        self.assertIn('text-nbc-purple', links['nav-camp']['class'].split())
+        self.assertIn('text-nbc-purple', links['mobile-camp']['class'].split())
+        self.assertRegex(nav.group(), r'href="#halle"[^>]*>Halle</a>\s*<a id="nav-camp"')
+        self.assertLess(nav.group().index('id="mobile-camp"'), nav.group().index('>VEREIN</span>'))
+        self.assertEqual(nav.group().count('href="./Camp2027.html"'), 2,
+                         'Move the old submenu links instead of duplicating them')
+        desktop = next(a for tag, a in Elements(nav.group()).tags if a.get('id') == 'desktop-menu')
+        self.assertIn('xl:flex', desktop['class'])
+        self.assertIn('whitespace-nowrap', desktop['class'])
+        mobile = next(a for tag, a in Elements(nav.group()).tags if a.get('id') == 'mobile-menu')
+        self.assertIn('xl:hidden', mobile['class'])
+        self.assertIn('overflow-y-auto', mobile['class'])
+
     def test_achievements_are_exhibits_in_a_shared_display_cabinet(self):
         html = (ROOT / 'index.html').read_text()
         match = re.search(r'<section\b[^>]*id="erfolge"[^>]*>(.*?)</section>', html, re.S)
