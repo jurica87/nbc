@@ -26,7 +26,9 @@ class HomepageTests(unittest.TestCase):
         elements = Elements(hero.group()).tags
         photo = [a for tag, a in elements if tag == 'img' and a.get('class') == 'hero-photo']
         self.assertEqual(len(photo), 1)
-        self.assertEqual(photo[0]['src'], './images/home-hero-original.jpg')
+        self.assertEqual(photo[0]['src'], './images/home-hero-action.jpg')
+        self.assertEqual((photo[0]['width'], photo[0]['height']), ('1280', '1020'))
+        self.assertTrue((ROOT / 'images/home-hero-original.jpg').is_file())
         self.assertEqual(photo[0]['alt'], '')
         self.assertEqual(photo[0].get('fetchpriority'), 'high')
         self.assertTrue((ROOT / photo[0]['src']).is_file())
@@ -35,7 +37,10 @@ class HomepageTests(unittest.TestCase):
         self.assertIn('© philippheils.jpg', hero.group())
         links = [a.get('href') for tag, a in elements if tag == 'a']
         self.assertEqual(links, ['#teams', './Probetraining.html'])
-        self.assertIn('./css/home-hero.css?v=photo-1', html)
+        self.assertIn('./css/home-hero.css?v=action-crop-2', html)
+        css = (ROOT / 'css/home-hero.css').read_text()
+        self.assertIn('70svh', css)
+        self.assertIn('object-fit: contain', css)
 
     def test_camp_is_a_direct_desktop_link_and_first_mobile_item(self):
         html = (ROOT / 'index.html').read_text()
