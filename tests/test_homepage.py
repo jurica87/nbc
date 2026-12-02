@@ -60,6 +60,24 @@ class HomepageTests(unittest.TestCase):
         self.assertIn('xl:hidden', mobile['class'])
         self.assertIn('overflow-y-auto', mobile['class'])
 
+    def test_simon_sperling_honours_include_both_awards_and_the_complete_certificate(self):
+        html = (ROOT / 'index.html').read_text()
+        entries = re.findall(r'<article\b[^>]*id="simon-sperling-ehrungen"[^>]*>.*?</article>', html, re.S)
+        self.assertEqual(len(entries), 1, 'Add Simon once in the existing Hall of Fame cabinet')
+        entry = entries[0]
+        for phrase in ['Simon Sperling', 'jahrzehntelange', 'November 2026', 'Kreissportbund',
+                       'Landkreis', 'Vereinsheld', 'Stadt Nordhorn', 'Ehrenamtspass 2027', '30. November 2026']:
+            self.assertIn(phrase, entry)
+        self.assertIn('display-case__exhibit', entry)
+        tags = Elements(entry).tags
+        photo = next(a for t, a in tags if t == 'img')
+        self.assertEqual(photo['src'], './images/simon-sperling-ehrenamtspass-2027-original.jpg')
+        self.assertIn('object-contain', photo['class'])
+        self.assertEqual(photo.get('loading'), 'lazy')
+        self.assertIn(photo['src'], [a.get('href') for t, a in tags if t == 'a'])
+        self.assertTrue((ROOT / photo['src']).is_file())
+        self.assertIn('./css/hall-of-fame.css?v=honours-2026', html)
+
     def test_achievements_are_exhibits_in_a_shared_display_cabinet(self):
         html = (ROOT / 'index.html').read_text()
         match = re.search(r'<section\b[^>]*id="erfolge"[^>]*>(.*?)</section>', html, re.S)
@@ -68,16 +86,16 @@ class HomepageTests(unittest.TestCase):
         cabinet = [attrs for _, attrs in elements
                    if 'display-case' in attrs.get('class', '').split()]
         self.assertEqual(len(cabinet), 1, 'Achievements need one shared glass display cabinet')
-        for class_name, expected in [('display-case__exhibit', 3),
-                                     ('display-case__shelf', 3),
-                                     ('display-case__plaque', 3)]:
+        for class_name, expected in [('display-case__exhibit', 4),
+                                     ('display-case__shelf', 4),
+                                     ('display-case__plaque', 4)]:
             self.assertEqual(sum(class_name in attrs.get('class', '').split()
                                  for _, attrs in elements), expected)
         shelves = [attrs for _, attrs in elements
                    if 'display-case__shelf' in attrs.get('class', '').split()]
         self.assertTrue(all(attrs.get('aria-hidden') == 'true' for attrs in shelves))
         self.assertIn('./css/hall-of-fame.css',
-                      [attrs.get('href') for tag, attrs in Elements(html).tags if tag == 'link'])
+                      [attrs.get('href', '').split('?', 1)[0] for tag, attrs in Elements(html).tags if tag == 'link'])
         self.assertTrue((ROOT / 'css/hall-of-fame.css').is_file())
 
     def test_achievements_reachable_from_desktop_mobile_and_footer(self):
@@ -105,9 +123,9 @@ class HomepageTests(unittest.TestCase):
         for title in ['Sterne des Sports', 'Turniersieg in Spelle', 'Sascha Weirich']:
             self.assertIn(title, section)
         elements = Elements(section).tags
-        self.assertEqual(sum(tag == 'article' for tag, _ in elements), 3)
+        self.assertEqual(sum(tag == 'article' for tag, _ in elements), 4)
         images = [attrs for tag, attrs in elements if tag == 'img']
-        self.assertEqual(len(images), 3)
+        self.assertEqual(len(images), 4)
         links = [attrs['href'] for tag, attrs in elements if tag == 'a']
         for image in images:
             self.assertTrue(image.get('alt'))

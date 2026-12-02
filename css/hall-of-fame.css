@@ -34,7 +34,7 @@
     letter-spacing: .22em;
     text-transform: uppercase;
 }
-#erfolge .display-case__exhibits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#erfolge .display-case__exhibits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #erfolge .display-case__exhibit {
     position: relative;
     min-width: 0;
@@ -140,6 +140,10 @@
 #erfolge .display-case a:focus-visible { outline: 3px solid #ffca79; outline-offset: 4px; }
 #erfolge .display-case__base { height: 16px; border-top: 1px solid #9f9f8270; background: linear-gradient(#414543, #242827); box-shadow: 0 5px 0 #1a1d1c; }
 #erfolge .display-case__hint { margin-top: 22px; color: #626265; font-size: 13px; text-align: center; }
+@media (min-width: 900px) {
+    #erfolge .display-case__exhibit:nth-child(2n + 1) { border-left: 0; }
+    #erfolge .display-case__exhibit:nth-child(n + 3) { border-top: 8px solid #3b4140; }
+}
 @media (max-width: 899px) {
     #erfolge .display-case__exhibits { grid-template-columns: minmax(0, 1fr); }
     #erfolge .display-case__exhibit + .display-case__exhibit { border-left: 0; border-top: 8px solid #3b4140; }
