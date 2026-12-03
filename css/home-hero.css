@@ -1,4 +1,4 @@
-/* Compact action hero. Keep the existing centered copy, typography and buttons. */
+/* Paired action photos; retain the existing copy, type and buttons. */
 #main-content { padding-top: 80px; }
 #home-photo-hero {
     height: clamp(520px, 70svh, 680px);
@@ -17,40 +17,57 @@
     mask-image: linear-gradient(90deg, transparent, #000 20%), linear-gradient(#000 72%, transparent);
     mask-composite: intersect;
 }
+#home-photo-hero .hero-photo--left {
+    top: 4%;
+    left: 0;
+    right: auto;
+    height: 96%;
+    mask-image: linear-gradient(90deg, #000 72%, transparent), linear-gradient(#000 80%, transparent);
+}
 #home-photo-hero .hero-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, #101219 0%, #101219 34%, rgba(16,18,25,.75) 49%, rgba(16,18,25,.12) 76%);
+    background: linear-gradient(90deg, rgba(16,18,25,.1), rgba(16,18,25,.4) 22%, #101219 35%, #101219 65%, rgba(16,18,25,.4) 78%, rgba(16,18,25,.1));
     pointer-events: none;
 }
 #home-photo-hero h1, #home-photo-hero p { color: #fff; }
 #home-photo-hero a[href="./Probetraining.html"] { color: #fff; border-color: rgba(255,255,255,.7); }
-#home-photo-hero .hero-credit {
-    position: absolute;
-    z-index: 20;
-    bottom: 20px;
-    right: 104px;
-    color: #fff;
-    background: rgba(0,0,0,.5);
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 12px;
-}
 @media (max-width: 1279px) {
-    #home-photo-hero { height: auto; min-height: 0; }
+    #home-photo-hero {
+        --hero-photos-height: clamp(210px, 44vw, 300px);
+        height: auto;
+        min-height: 0;
+    }
     #home-photo-hero .hero-photo {
+        top: 0;
         left: 50%;
         right: auto;
-        width: min(100%, 376px);
-        height: auto;
-        transform: translateX(-50%);
-        mask-image: linear-gradient(#000 72%, transparent);
+        width: min(50%, 380px);
+        height: var(--hero-photos-height);
+        transform: none;
+        object-fit: cover;
+        object-position: 60% 0;
+        mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(#000 80%, transparent);
     }
-    #home-photo-hero .hero-shade { background: rgba(16,18,25,.12); }
-    #home-photo-hero .hero-credit { top: 12px; bottom: auto; left: 12px; right: auto; }
+    #home-photo-hero .hero-photo--left {
+        left: auto;
+        right: 50%;
+        object-position: 50% 20%;
+    }
+    #home-photo-hero .hero-shade { background: rgba(16,18,25,.08); }
     #home-photo-hero > .relative {
         margin-top: 0;
-        padding-top: 220px;
-        padding-bottom: 64px;
+        padding-top: calc(var(--hero-photos-height) + 18px);
+        padding-bottom: 48px;
     }
+}
+@media (max-width: 639px) {
+    #home-photo-hero > .relative > .inline-flex { margin-bottom: 12px; }
+    #home-photo-hero h1 { margin-bottom: 12px; }
+    #home-photo-hero p { margin-bottom: 16px; }
+    #home-photo-hero > .relative > .flex { gap: 12px; }
+}
+@media (min-width: 480px) and (max-width: 639px) {
+    #home-photo-hero > .relative > .flex { flex-direction: row; }
+    #home-photo-hero > .relative > .flex > a { width: auto; padding-inline: 24px; }
 }

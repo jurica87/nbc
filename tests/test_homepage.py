@@ -55,13 +55,38 @@ class HomepageTests(unittest.TestCase):
         self.assertTrue((ROOT / photo[0]['src']).is_file())
         self.assertIn('text-center px-4 max-w-5xl mx-auto mt-12', hero.group())
         self.assertIn('GAME <span', hero.group())
-        self.assertIn('© philippheils.jpg', hero.group())
+        self.assertNotIn('hero-credit', hero.group())
         links = [a.get('href') for tag, a in elements if tag == 'a']
         self.assertEqual(links, ['#teams', './Probetraining.html'])
-        self.assertIn('./css/home-hero.css?v=action-crop-2', html)
+        self.assertIn('./css/home-hero.css?v=paired-photos-3', html)
         css = (ROOT / 'css/home-hero.css').read_text()
         self.assertIn('70svh', css)
         self.assertIn('object-fit: contain', css)
+
+    def test_hero_adds_the_supplied_left_photo_and_keeps_the_right_photo(self):
+        html = (ROOT / 'index.html').read_text()
+        match = re.search(r'<header\b[^>]*id="home-photo-hero"[^>]*>.*?</header>', html, re.S)
+        self.assertIsNotNone(match)
+        assert match is not None
+        hero = match.group()
+        photos = [a for tag, a in Elements(hero).tags
+                  if tag == 'img' and 'hero-photo' in a.get('class', '').split()]
+        self.assertEqual(len(photos), 2)
+        left = next(a for a in photos if 'hero-photo--left' in a['class'].split())
+        self.assertEqual(left['src'], './images/home-hero-left.webp')
+        self.assertEqual((left['width'], left['height']), ('640', '1020'))
+        self.assertEqual(left['alt'], '')
+        self.assertTrue((ROOT / left['src']).is_file())
+        self.assertIn('./images/home-hero-action.jpg', [a['src'] for a in photos])
+        self.assertNotIn('hero-credit', hero)
+
+    def test_homepage_omits_photo_credits_but_keeps_philipp_heils_coach_role(self):
+        html = (ROOT / 'index.html').read_text()
+        self.assertFalse('hero-credit' in html, 'Homepage hero must not show the removed photo credit')
+        captions = re.findall(r'<figcaption\b[^>]*>.*?</figcaption>', html, re.S)
+        for caption in captions:
+            self.assertNotRegex(caption, r'(?i)philipp\s*heils|philippheils\.jpg')
+        self.assertIn('Trainerteam: Waldemar Walther, Philipp Heils, Andreas Kemper.', html)
 
     def test_camp_is_a_direct_desktop_link_and_first_mobile_item(self):
         html = (ROOT / 'index.html').read_text()
