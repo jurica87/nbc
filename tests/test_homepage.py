@@ -18,6 +18,14 @@ class Elements(HTMLParser):
 
 
 class HomepageTests(unittest.TestCase):
+    def test_removed_runner_has_no_homepage_launcher_or_public_page(self):
+        html = (ROOT / 'index.html').read_text()
+        links = [a.get('href', '') for tag, a in Elements(html).tags if tag == 'a']
+        self.assertFalse(any('hoop-runner' in link for link in links))
+        self.assertNotIn('basketball-float', html)
+        self.assertFalse((ROOT / 'hoop-runner.html').exists())
+        self.assertTrue((ROOT / 'swish20.html').is_file())
+
     def test_hero_photo_preserves_existing_centered_content(self):
         html = (ROOT / 'index.html').read_text()
         hero = re.search(r'<header\b[^>]*id="home-photo-hero"[^>]*>.*?</header>', html, re.S)

@@ -31,7 +31,7 @@ Die Einzeldatei `NBC-SWISH20.html` enthält CSS, JavaScript, Schriften und Icon.
 
 Kein `sandbox` ohne passende Berechtigungen setzen: Dadurch können Skripte oder lokaler Speicher deaktiviert werden. Fremde Drittanbieter-Frames können ihren eigenen Speicherregeln unterliegen. Eine Mindestbreite von 280 px ist empfohlen. Die Seite bleibt zoombar; beim Spielen sind keine Wischgesten nötig.
 
-Alternativ die verteilten Dateien mit ihren Ordnern hochladen und `swish20.html` öffnen. Das bisherige NBC-Spiel „Hoop Runner“ wird nicht ersetzt.
+Alternativ die verteilten Dateien mit ihren Ordnern hochladen und `swish20.html` öffnen.
 
 ## Quellcode
 
