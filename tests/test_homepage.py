@@ -22,9 +22,22 @@ class HomepageTests(unittest.TestCase):
         html = (ROOT / 'index.html').read_text()
         links = [a.get('href', '') for tag, a in Elements(html).tags if tag == 'a']
         self.assertFalse(any('hoop-runner' in link for link in links))
-        self.assertNotIn('basketball-float', html)
+        self.assertNotIn('Hoop Runner', html)
         self.assertFalse((ROOT / 'hoop-runner.html').exists())
         self.assertTrue((ROOT / 'swish20.html').is_file())
+
+    def test_floating_basketball_opens_swish20(self):
+        html = (ROOT / 'index.html').read_text()
+        links = [a for tag, a in Elements(html).tags
+                 if tag == 'a' and a.get('id') == 'swish20-launcher']
+        self.assertEqual(len(links), 1)
+        link = links[0]
+        self.assertEqual(link['href'], './swish20.html')
+        self.assertEqual(link['aria-label'], 'SWISH 20 spielen')
+        self.assertEqual(link['title'], 'SWISH 20 spielen')
+        self.assertTrue({'fixed', 'bottom-6', 'right-6', 'z-50'}.issubset(link['class'].split()))
+        self.assertNotIn('target', link)
+        self.assertIn('.basketball-float', html)
 
     def test_hero_photo_preserves_existing_centered_content(self):
         html = (ROOT / 'index.html').read_text()
