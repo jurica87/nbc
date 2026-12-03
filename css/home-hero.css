@@ -31,6 +31,20 @@
     pointer-events: none;
 }
 #home-photo-hero h1, #home-photo-hero p { color: #fff; }
+#home-photo-hero h1 { position: relative; isolation: isolate; }
+#home-photo-hero h1::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(150px, 22vw, 300px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: url('../NBC_Logo.png') center / contain no-repeat;
+    opacity: .08;
+    z-index: -1;
+    pointer-events: none;
+}
 #home-photo-hero a[href="./Probetraining.html"] { color: #fff; border-color: rgba(255,255,255,.7); }
 @media (max-width: 1279px) {
     #home-photo-hero {

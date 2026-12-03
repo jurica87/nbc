@@ -58,7 +58,7 @@ class HomepageTests(unittest.TestCase):
         self.assertNotIn('hero-credit', hero.group())
         links = [a.get('href') for tag, a in elements if tag == 'a']
         self.assertEqual(links, ['#teams', './Probetraining.html'])
-        self.assertIn('./css/home-hero.css?v=paired-photos-3', html)
+        self.assertIn('./css/home-hero.css?v=logo-watermark-1', html)
         css = (ROOT / 'css/home-hero.css').read_text()
         self.assertIn('70svh', css)
         self.assertIn('object-fit: contain', css)
@@ -87,6 +87,22 @@ class HomepageTests(unittest.TestCase):
         for caption in captions:
             self.assertNotRegex(caption, r'(?i)philipp\s*heils|philippheils\.jpg')
         self.assertIn('Trainerteam: Waldemar Walther, Philipp Heils, Andreas Kemper.', html)
+
+    def test_game_on_has_a_subtle_noninteractive_original_logo_watermark(self):
+        css = (ROOT / 'css/home-hero.css').read_text()
+        match = re.search(r'#home-photo-hero h1::before\s*\{([^}]+)\}', css, re.S)
+        self.assertIsNotNone(match, 'Place the existing NBC logo behind Game On')
+        assert match is not None
+        rule = match.group(1)
+        self.assertIn('../NBC_Logo.png', rule)
+        self.assertIn('pointer-events: none', rule)
+        self.assertIn('top: 50%', rule)
+        self.assertIn('left: 50%', rule)
+        opacity = re.search(r'opacity:\s*([.\d]+)', rule)
+        assert opacity is not None
+        self.assertGreater(float(opacity.group(1)), 0)
+        self.assertLessEqual(float(opacity.group(1)), 0.1)
+        self.assertTrue((ROOT / 'NBC_Logo.png').is_file())
 
     def test_camp_is_a_direct_desktop_link_and_first_mobile_item(self):
         html = (ROOT / 'index.html').read_text()
