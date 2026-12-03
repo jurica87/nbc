@@ -37,7 +37,7 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: clamp(150px, 22vw, 300px);
+    width: clamp(220px, 36vw, 480px);
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
     background: url('../NBC_Logo.png') center / contain no-repeat;
@@ -69,6 +69,7 @@
         object-position: 50% 20%;
     }
     #home-photo-hero .hero-shade { background: rgba(16,18,25,.08); }
+    #home-photo-hero h1::before { width: clamp(220px, 30vw, 320px); }
     #home-photo-hero > .relative {
         margin-top: 0;
         padding-top: calc(var(--hero-photos-height) + 18px);

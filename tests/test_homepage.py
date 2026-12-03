@@ -58,7 +58,7 @@ class HomepageTests(unittest.TestCase):
         self.assertNotIn('hero-credit', hero.group())
         links = [a.get('href') for tag, a in elements if tag == 'a']
         self.assertEqual(links, ['#teams', './Probetraining.html'])
-        self.assertIn('./css/home-hero.css?v=logo-watermark-1', html)
+        self.assertIn('./css/home-hero.css?v=logo-watermark-2', html)
         css = (ROOT / 'css/home-hero.css').read_text()
         self.assertIn('70svh', css)
         self.assertIn('object-fit: contain', css)
@@ -98,6 +98,7 @@ class HomepageTests(unittest.TestCase):
         self.assertIn('pointer-events: none', rule)
         self.assertIn('top: 50%', rule)
         self.assertIn('left: 50%', rule)
+        self.assertIn('width: clamp(220px, 36vw, 480px)', rule)
         opacity = re.search(r'opacity:\s*([.\d]+)', rule)
         assert opacity is not None
         self.assertGreater(float(opacity.group(1)), 0)
