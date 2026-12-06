@@ -12,7 +12,7 @@ TITLE = 'Cymbal mit 39 Punkten: Arbeitssieg zum Jahresabschluss'
 
 
 class YearEndReportTests(unittest.TestCase):
-    def test_article_preserves_all_five_results_names_and_photo_edit_disclosure(self):
+    def test_article_preserves_all_five_results_names_and_photo_credits(self):
         path = ROOT / 'news' / SLUG
         self.assertTrue(path.is_file(), 'Publish the requested year-end report')
         html = path.read_text()
@@ -31,7 +31,7 @@ class YearEndReportTests(unittest.TestCase):
                 self.assertIn(phrase, results[team])
         self.assertIn('Foto: Philipp Heils', html)
         self.assertIn('philippheils.jpg', html)
-        self.assertIn('Hosennummer retuschiert', html)
+        self.assertFalse('retusch' in html.lower(), 'Remove the public retouch note as requested')
         self.assertFalse('Original' in html, 'Do not mislabel the edited public photo as an untouched original')
         self.assertNotIn('102:38', html)
         self.assertNotIn('feed.xml', html)
@@ -50,6 +50,31 @@ class YearEndReportTests(unittest.TestCase):
         self.assertEqual(data['datePublished'][:10], '2026-12-06')
         for marker in ['nbc-share-whatsapp', 'nbc-share-facebook', 'Link kopieren', '../css/social-share.css?v=1']:
             self.assertIn(marker, html)
+
+    def test_supplied_second_team_photo_matches_its_paragraph_and_team_pages(self):
+        html = (ROOT / 'news' / SLUG).read_text()
+        match = re.search(r'<figure id="herren2-merzen-photo"[^>]*>.*?</figure>', html, re.S)
+        self.assertIsNotNone(match, 'Show the new 2. Herren photo beside its report section')
+        assert match is not None
+        figure = match.group()
+        self.assertLess(html.index('<h2>2. Herren:'), match.start())
+        self.assertLess(match.end(), html.index('<h2>U18:'))
+        image = next(a for t, a in Tags(figure).tags if t == 'img')
+        self.assertEqual(image['src'], '../images/herren2-merzen-2026-1200.webp')
+        self.assertEqual((image['width'], image['height']), ('1200', '900'))
+        self.assertEqual(image.get('loading'), 'lazy')
+        self.assertIn('h-auto', image['class'])
+        self.assertNotIn('Philipp Heils', figure, 'Unknown photographer must not inherit Joel photo credit')
+        homepage = (ROOT / 'index.html').read_text()
+        panel = re.search(r'<div id="herren2".*?(?=<div class="md:col-span-2)', homepage, re.S)
+        assert panel is not None
+        self.assertIn('./images/herren2-merzen-2026-800.webp', panel.group())
+        self.assertNotIn('placehold.co', panel.group())
+        team = (ROOT / 'Herren2.html').read_text()
+        self.assertIn('./images/herren2-merzen-2026-1600.webp', team)
+        self.assertNotIn('placehold.co', team)
+        for name in ['index.html', 'news.html']:
+            self.assertFalse('retusch' in (ROOT / name).read_text().lower())
 
     def test_newest_report_is_featured_without_losing_old_archive_entries(self):
         for name in ['index.html', 'news.html']:
