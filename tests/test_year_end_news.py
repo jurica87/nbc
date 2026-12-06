@@ -20,7 +20,7 @@ class YearEndReportTests(unittest.TestCase):
         html = path.read_text()
         text = ' '.join(re.sub(r'<[^>]+>', ' ', html).split())
         for phrase in [TITLE, 'Jegor Cymbal', '39 Punkte', 'Joel Kerkyk', 'zehn',
-                       'Weronika Dygul', 'Coach Soumah', 'TV Meppen', '12:0',
+                       'Coach Soumah', 'TV Meppen', '12:0',
                        'Aufstieg', 'Topspiele']:
             self.assertIn(phrase, text)
         self.assertRegex(text, r'(?i)erste[nr]? Saisonsieg')
@@ -180,6 +180,19 @@ class YearEndReportTests(unittest.TestCase):
             self.assertIn('Dazu Siege der 2. Herren, U18 und U16', page)
         data = next(x for x in schema(html)['@graph'] if x['@type'] == 'NewsArticle')
         self.assertIn('U18 und U16', data['description'])
+
+    def test_damen_report_describes_conditions_without_highlighting_absence(self):
+        html = (ROOT / 'news' / SLUG).read_text()
+        section = html.split('<h2>Damen:', 1)[1].split('<ul ', 1)[0]
+        text = ' '.join(re.sub(r'<[^>]+>', ' ', section).split())
+        self.assertIn('die Bedingungen über das gesamte Spiel hinweg nicht', text)
+        self.assertIn('83:37-Niederlage in Hagen', text)
+        self.assertIn('gute Ansätze', text)
+        self.assertNotIn('Weronika', html)
+        self.assertNotIn('Topscorerin', section)
+        result = re.search(r'<li data-team="damen">(.*?)</li>', html, re.S)
+        assert result is not None
+        self.assertEqual(result.group(1), '<strong>Damen:</strong> 83:37-Niederlage in Hagen.')
 
     def test_share_controls_use_fixed_public_preview_revision_without_changing_canonical(self):
         html = (ROOT / 'news' / SLUG).read_text()
