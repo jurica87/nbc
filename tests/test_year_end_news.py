@@ -13,7 +13,7 @@ TITLE = 'Vier von sechs NBC-Teams gewinnen am Wochenende'
 
 
 class YearEndReportTests(unittest.TestCase):
-    def test_article_preserves_all_five_results_names_and_photo_credits(self):
+    def test_article_preserves_all_six_results_names_and_photo_credits(self):
         path = ROOT / 'news' / SLUG
         self.assertTrue(path.is_file(), 'Publish the requested year-end report')
         html = path.read_text()
@@ -25,7 +25,8 @@ class YearEndReportTests(unittest.TestCase):
         self.assertRegex(text, r'(?i)erste[nr]? Saisonsieg')
         results = dict(re.findall(r'<li data-team="([^"]+)">(.*?)</li>', html, re.S))
         expected = {'herren-1': ('95:71', 'Vechta'), 'herren-2': ('74:44', 'Merzen'),
-                    'u18': ('58:50', 'Rulle'), 'u12': ('72:63', 'Meppen'), 'damen': ('83:37', 'Hagen')}
+                    'u18': ('58:50', 'Rulle'), 'u16': ('77:55', 'OSC 2'),
+                    'u12': ('72:63', 'Meppen'), 'damen': ('83:37', 'Hagen')}
         self.assertEqual(set(results), set(expected))
         for team, phrases in expected.items():
             for phrase in phrases:
@@ -129,6 +130,34 @@ class YearEndReportTests(unittest.TestCase):
         first_photo = next(a for t, a in Tags(html).tags if t == 'img' and 'jahresabschluss-' in a.get('src', ''))
         self.assertEqual(first_photo['src'], '../images/jahresabschluss-vechta-2026-1200.webp')
         self.assertEqual(html.count('id="herren1-year-end-photo"'), 1)
+
+    def test_u16_update_includes_opening_paragraph_and_confirmed_match_facts(self):
+        html = (ROOT / 'news' / SLUG).read_text()
+        intro = re.search(r'<h1\b.*?</h1>\s*<p\b[^>]*>(.*?)</p>', html, re.S)
+        assert intro is not None
+        self.assertIn('Auch die 2. Herren, die U18 und die U16 feiern Siege.', intro.group(1))
+        section = re.search(r'<h2 id="u16-report">(.*?)</h2>(.*?)(?=<h2>U12:)', html, re.S)
+        self.assertIsNotNone(section, 'Add U16 as its own section after U18 and before U12')
+        assert section is not None
+        text = ' '.join(re.sub(r'<[^>]+>', ' ', section.group()).split())
+        for fact in ['Zweiter Sieg in Folge', '77:55', 'OSC 2', 'U14', 'ungefährdet', 'Phil Hüseman', 'Jonathan Stefan', '23 Punkten']:
+            self.assertIn(fact, text)
+        for unconfirmed in ['Hüsemann', 'Osnabrück', 'Heimsieg', 'Auswärtssieg', 'Verletzung']:
+            self.assertNotIn(unconfirmed, text)
+        self.assertEqual(html.count('id="u16-report"'), 1)
+        self.assertLess(html.index('</figure>', html.index('id="u18-year-end-photo"')), section.start())
+        results = re.findall(r'<li data-team="([^"]+)">(.*?)</li>', html, re.S)
+        self.assertEqual(len(results), 6)
+        self.assertEqual(len({team for team, _ in results}), 6)
+        self.assertEqual(sum('-Sieg' in value for _, value in results), 4)
+        self.assertEqual(sum('Niederlage' in value for _, value in results), 2)
+        self.assertIn('aria-label="Alle sechs Teamergebnisse im Überblick"', html)
+        self.assertNotIn('Alle fünf Teamergebnisse', html)
+        for name in ['index.html', 'news.html']:
+            page = (ROOT / name).read_text()
+            self.assertIn('Dazu Siege der 2. Herren, U18 und U16', page)
+        data = next(x for x in schema(html)['@graph'] if x['@type'] == 'NewsArticle')
+        self.assertIn('U18 und U16', data['description'])
 
     def test_newest_report_is_featured_without_losing_old_archive_entries(self):
         for name in ['index.html', 'news.html']:
