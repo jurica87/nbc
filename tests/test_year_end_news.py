@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import unittest
+from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as ET
 from test_home_weekend_news import Tags, schema
 
@@ -50,6 +51,8 @@ class YearEndReportTests(unittest.TestCase):
         for field in ['og:title', 'twitter:title']:
             self.assertEqual(meta[field], TITLE + ' | NBC Baskets News')
         self.assertIn('<title>' + TITLE + ' | NBC Baskets News</title>', html)
+        whatsapp = next(a['href'] for t, a in tags if t == 'a' and 'nbc-share-whatsapp' in a.get('class', ''))
+        self.assertEqual(parse_qs(urlsplit(whatsapp).query)['text'], [TITLE + '\n' + URL])
         self.assertEqual(data['mainEntityOfPage']['@id'], URL)
         self.assertEqual(data['datePublished'][:10], '2026-12-06')
         for marker in ['nbc-share-whatsapp', 'nbc-share-facebook', 'Link kopieren', '../css/social-share.css?v=1']:
