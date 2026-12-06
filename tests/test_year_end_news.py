@@ -85,6 +85,29 @@ class YearEndReportTests(unittest.TestCase):
         for name in ['index.html', 'news.html']:
             self.assertFalse('retusch' in (ROOT / name).read_text().lower())
 
+    def test_u18_and_u12_photos_follow_their_matching_team_paragraphs(self):
+        html = (ROOT / 'news' / SLUG).read_text()
+        for team, next_team, width, height in [('u18', 'U12:', '1200', '900'), ('u12', 'Damen:', '900', '1200')]:
+            with self.subTest(team=team):
+                match = re.search(r'<figure id="' + team + r'-year-end-photo"[^>]*>.*?</figure>', html, re.S)
+                self.assertIsNotNone(match, 'Show the supplied ' + team + ' photo at its own paragraph')
+                assert match is not None
+                self.assertLess(html.index('<h2>' + team.upper() + ':'), match.start())
+                self.assertLess(match.end(), html.index('<h2>' + next_team))
+                figure = match.group()
+                image = next(a for t, a in Tags(figure).tags if t == 'img')
+                self.assertEqual(image['src'], '../images/jahresabschluss-' + team + '-2026-' + width + '.webp')
+                self.assertEqual((image['width'], image['height']), (width, height))
+                self.assertEqual(image.get('loading'), 'lazy')
+                self.assertIn('h-auto', image['class'])
+                self.assertNotIn('Philipp Heils', figure, 'Do not invent a photographer for supplied team photos')
+                original = 'jahresabschluss-' + team + '-2026-original.jpg'
+                self.assertIn('../images/' + original, figure)
+                self.assertTrue((ROOT / 'images' / original).is_file())
+                if team == 'u12':
+                    self.assertIn('Kreis', image['alt'])
+        self.assertEqual(len(re.findall(r'<figure\b', html)), 4)
+
     def test_newest_report_is_featured_without_losing_old_archive_entries(self):
         for name in ['index.html', 'news.html']:
             html = (ROOT / name).read_text()
