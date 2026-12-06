@@ -11,20 +11,15 @@ TITLE = 'Cymbal mit 33 Punkten in 14 Minuten'
 
 
 class RulleReportTests(unittest.TestCase):
-    def test_homepage_news_archive_and_sitemap_publish_the_new_article_first(self):
+    def test_rulle_report_remains_linked_in_homepage_archive_and_sitemap(self):
         import xml.etree.ElementTree as ET
         homepage = (ROOT / 'index.html').read_text()
         overview = (ROOT / 'news.html').read_text()
+        # A newer report is now featured; the previous article must stay reachable.
         for html in [homepage, overview]:
-            first = re.search(r'<article\b.*?</article>', html, re.S)
-            self.assertIsNotNone(first)
-            assert first is not None
-            self.assertIn('./news/' + SLUG, first.group())
-            self.assertIn('./images/cymbal-rulle-2026-800.webp', first.group())
-            self.assertIn('Archivfoto', first.group())
-            self.assertNotIn('102:38', first.group())
+            self.assertTrue('./news/' + SLUG in html, 'Keep the earlier Rulle report linked')
         items = next(x for x in schema(overview)['@graph'] if x['@type'] == 'ItemList')['itemListElement']
-        self.assertEqual(items[0]['url'], URL)
+        self.assertIn(URL, [x['url'] for x in items])
         self.assertEqual([x['position'] for x in items], list(range(1, len(items) + 1)))
         self.assertEqual(len({x['url'] for x in items}), len(items))
         self.assertIn(str(len(items)) + ' Artikel', overview)
