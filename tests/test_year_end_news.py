@@ -104,9 +104,31 @@ class YearEndReportTests(unittest.TestCase):
                 original = 'jahresabschluss-' + team + '-2026-original.jpg'
                 self.assertIn('../images/' + original, figure)
                 self.assertTrue((ROOT / 'images' / original).is_file())
+                self.assertEqual(html.count('id="' + team + '-year-end-photo"'), 1)
                 if team == 'u12':
                     self.assertIn('Kreis', image['alt'])
-        self.assertEqual(len(re.findall(r'<figure\b', html)), 4)
+
+    def test_first_team_circle_photo_replaces_duplicate_subheading_not_lead_photo(self):
+        html = (ROOT / 'news' / SLUG).read_text()
+        self.assertNotIn('<h2>1. Herren: Cymbals 39 Punkte sichern den Arbeitssieg</h2>', html)
+        match = re.search(r'<figure id="herren1-year-end-photo"[^>]*>.*?</figure>', html, re.S)
+        self.assertIsNotNone(match, 'Add the new 1. Herren circle photo below its paragraphs')
+        assert match is not None
+        self.assertLess(html.index('<p>Die <strong>1. Herren</strong>'), match.start())
+        self.assertLess(match.end(), html.index('<h2>2. Herren:'))
+        figure = match.group()
+        image = next(a for t, a in Tags(figure).tags if t == 'img')
+        self.assertEqual(image['src'], '../images/jahresabschluss-herren1-kreis-2026-900.webp')
+        self.assertEqual((image['width'], image['height']), ('900', '1600'))
+        self.assertEqual(image.get('loading'), 'lazy')
+        self.assertIn('h-auto', image['class'])
+        self.assertIn('Mannschaftskreis', image['alt'])
+        self.assertNotIn('Philipp Heils', figure, 'Unknown photographer must not inherit the lead photo credit')
+        self.assertIn('../images/jahresabschluss-herren1-kreis-2026-original.jpg', figure)
+        self.assertTrue((ROOT / 'images/jahresabschluss-herren1-kreis-2026-original.jpg').is_file())
+        first_photo = next(a for t, a in Tags(html).tags if t == 'img' and 'jahresabschluss-' in a.get('src', ''))
+        self.assertEqual(first_photo['src'], '../images/jahresabschluss-vechta-2026-1200.webp')
+        self.assertEqual(html.count('id="herren1-year-end-photo"'), 1)
 
     def test_newest_report_is_featured_without_losing_old_archive_entries(self):
         for name in ['index.html', 'news.html']:
