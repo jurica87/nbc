@@ -9,7 +9,7 @@ from test_home_weekend_news import Tags, schema
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = 'cymbal-39-punkte-jahresabschluss-vechta-2026.html'
 URL = 'https://nbc-nordhorn.de/news/' + SLUG
-TITLE = '1. Herren beendet das Jahr mit einem ungefährdeten Sieg in Vechta'
+TITLE = 'Vier von sechs NBC-Teams gewinnen am Wochenende'
 
 
 class YearEndReportTests(unittest.TestCase):
