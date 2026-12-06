@@ -8,7 +8,7 @@ from test_home_weekend_news import Tags, schema
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = 'cymbal-39-punkte-jahresabschluss-vechta-2026.html'
 URL = 'https://nbc-nordhorn.de/news/' + SLUG
-TITLE = 'Cymbal mit 39 Punkten: Arbeitssieg zum Jahresabschluss'
+TITLE = '1. Herren beendet das Jahr mit einem ungefährdeten Sieg in Vechta'
 
 
 class YearEndReportTests(unittest.TestCase):
@@ -46,6 +46,10 @@ class YearEndReportTests(unittest.TestCase):
             self.assertTrue((ROOT / 'images' / file).is_file())
         data = next(x for x in schema(html)['@graph'] if x['@type'] == 'NewsArticle')
         self.assertEqual(data['headline'], TITLE)
+        meta = {a.get('property', a.get('name')): a.get('content') for t, a in tags if t == 'meta'}
+        for field in ['og:title', 'twitter:title']:
+            self.assertEqual(meta[field], TITLE + ' | NBC Baskets News')
+        self.assertIn('<title>' + TITLE + ' | NBC Baskets News</title>', html)
         self.assertEqual(data['mainEntityOfPage']['@id'], URL)
         self.assertEqual(data['datePublished'][:10], '2026-12-06')
         for marker in ['nbc-share-whatsapp', 'nbc-share-facebook', 'Link kopieren', '../css/social-share.css?v=1']:
@@ -84,6 +88,7 @@ class YearEndReportTests(unittest.TestCase):
             assert first is not None
             self.assertTrue('./news/' + SLUG in first.group(), 'Feature the new year-end report first')
             self.assertTrue('./images/jahresabschluss-vechta-2026-800.webp' in first.group())
+            self.assertIn(TITLE, first.group())
         overview = (ROOT / 'news.html').read_text()
         items = next(x for x in schema(overview)['@graph'] if x['@type'] == 'ItemList')['itemListElement']
         self.assertEqual(items[0]['url'], URL)
