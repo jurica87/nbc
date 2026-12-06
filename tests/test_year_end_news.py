@@ -38,6 +38,8 @@ class YearEndReportTests(unittest.TestCase):
         self.assertNotIn('feed.xml', html)
         tags = Tags(html).tags
         self.assertEqual(sum(t == 'h1' for t, _ in tags), 1)
+        heading = next(a for t, a in tags if t == 'h1')
+        self.assertIn('break-words', heading.get('class', ''))
         photo = next(a for t, a in tags if t == 'img' and 'jahresabschluss-vechta-2026' in a.get('src', ''))
         self.assertEqual((photo['width'], photo['height']), ('1200', '900'))
         self.assertIn('800w', photo['srcset'])
@@ -92,6 +94,8 @@ class YearEndReportTests(unittest.TestCase):
             self.assertTrue('./news/' + SLUG in first.group(), 'Feature the new year-end report first')
             self.assertTrue('./images/jahresabschluss-vechta-2026-800.webp' in first.group())
             self.assertIn(TITLE, first.group())
+            heading = next(a for t, a in Tags(first.group()).tags if t in ['h2', 'h3'])
+            self.assertIn('break-words', heading.get('class', ''))
         overview = (ROOT / 'news.html').read_text()
         items = next(x for x in schema(overview)['@graph'] if x['@type'] == 'ItemList')['itemListElement']
         self.assertEqual(items[0]['url'], URL)
