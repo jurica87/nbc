@@ -9,6 +9,7 @@ from test_home_weekend_news import Tags, schema
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = 'cymbal-39-punkte-jahresabschluss-vechta-2026.html'
 URL = 'https://nbc-nordhorn.de/news/' + SLUG
+SHARE_URL = URL + '?v=4von6-aktuell'
 TITLE = 'Vier von sechs NBC-Teams gewinnen am Wochenende'
 
 
@@ -55,7 +56,7 @@ class YearEndReportTests(unittest.TestCase):
             self.assertEqual(meta[field], TITLE + ' | NBC Baskets News')
         self.assertIn('<title>' + TITLE + ' | NBC Baskets News</title>', html)
         whatsapp = next(a['href'] for t, a in tags if t == 'a' and 'nbc-share-whatsapp' in a.get('class', ''))
-        self.assertEqual(parse_qs(urlsplit(whatsapp).query)['text'], [TITLE + '\n' + URL])
+        self.assertEqual(parse_qs(urlsplit(whatsapp).query)['text'], [TITLE + '\n' + SHARE_URL])
         self.assertEqual(data['mainEntityOfPage']['@id'], URL)
         self.assertEqual(data['datePublished'][:10], '2026-12-06')
         for marker in ['nbc-share-whatsapp', 'nbc-share-facebook', 'Link kopieren', '../css/social-share.css?v=1']:
@@ -158,6 +159,18 @@ class YearEndReportTests(unittest.TestCase):
             self.assertIn('Dazu Siege der 2. Herren, U18 und U16', page)
         data = next(x for x in schema(html)['@graph'] if x['@type'] == 'NewsArticle')
         self.assertIn('U18 und U16', data['description'])
+
+    def test_share_controls_use_fixed_public_preview_revision_without_changing_canonical(self):
+        html = (ROOT / 'news' / SLUG).read_text()
+        tags = Tags(html).tags
+        canonical = next(a['href'] for t, a in tags if t == 'link' and a.get('rel') == 'canonical')
+        self.assertEqual(canonical, URL)
+        facebook = next(a['href'] for t, a in tags if t == 'a' and 'nbc-share-facebook' in a.get('class', ''))
+        self.assertEqual(parse_qs(urlsplit(facebook).query)['u'], [SHARE_URL])
+        field = next(a for t, a in tags if t == 'input' and a.get('id') == 'article-share-url')
+        self.assertEqual(field['value'], SHARE_URL)
+        self.assertIn('const url = "' + SHARE_URL + '";', html)
+        self.assertEqual(parse_qs(urlsplit(SHARE_URL).query), {'v': ['4von6-aktuell']})
 
     def test_newest_report_is_featured_without_losing_old_archive_entries(self):
         for name in ['index.html', 'news.html']:
