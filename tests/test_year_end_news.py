@@ -132,6 +132,27 @@ class YearEndReportTests(unittest.TestCase):
         self.assertEqual(first_photo['src'], '../images/jahresabschluss-vechta-2026-1200.webp')
         self.assertEqual(html.count('id="herren1-year-end-photo"'), 1)
 
+    def test_u16_photo_follows_both_u16_paragraphs_before_u12(self):
+        html = (ROOT / 'news' / SLUG).read_text()
+        match = re.search(r'<figure id="u16-year-end-photo"[^>]*>.*?</figure>', html, re.S)
+        self.assertIsNotNone(match, 'Show the supplied U16 group photo below its two paragraphs')
+        assert match is not None
+        self.assertLess(html.index('So kann es weitergehen.</p>'), match.start())
+        self.assertLess(match.end(), html.index('<h2>U12:'))
+        self.assertEqual(html.count('id="u16-year-end-photo"'), 1)
+        image = next(a for t, a in Tags(match.group()).tags if t == 'img')
+        self.assertEqual(image['src'], '../images/jahresabschluss-u16-2026-1200.webp')
+        self.assertEqual(image['srcset'], '../images/jahresabschluss-u16-2026-800.webp 800w, ../images/jahresabschluss-u16-2026-1200.webp 1200w')
+        self.assertEqual((image['width'], image['height']), ('1200', '900'))
+        self.assertEqual(image.get('loading'), 'lazy')
+        self.assertIn('h-auto', image['class'])
+        self.assertNotIn('object-cover', image['class'])
+        self.assertEqual(image['alt'], 'Mannschaftsfoto der U16 der NBC Baskets.')
+        self.assertIn('../images/jahresabschluss-u16-2026-original.jpg', match.group())
+        self.assertNotIn('Philipp Heils', match.group(), 'No invented photographer credit')
+        for name in ['original.jpg', '800.webp', '1200.webp']:
+            self.assertTrue((ROOT / 'images' / ('jahresabschluss-u16-2026-' + name)).is_file())
+
     def test_u16_update_includes_opening_paragraph_and_confirmed_match_facts(self):
         html = (ROOT / 'news' / SLUG).read_text()
         intro = re.search(r'<h1\b.*?</h1>\s*<p\b[^>]*>(.*?)</p>', html, re.S)
