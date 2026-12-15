@@ -8,7 +8,7 @@ DRAFT = ROOT / 'entwuerfe' / 'vrielmann-bulli.html'
 SLUG = 'entwuerfe/vrielmann-bulli.html'
 TITLE = 'Von 88 auf 180: Unsere Energie braucht einen Vereinsbulli'
 PARAGRAPHS = [
-    'Mit 88 Mitgliedern sind wir gestartet. Sieben Monate später sind wir genau 180. Unsere Mitgliederzahl hat sich mehr als verdoppelt. Für uns ist das ein Ansporn, weiter einen Verein aufzubauen, in dem Kinder, Jugendliche und Erwachsene ihren Platz im Team finden.',
+    'Mit 88 Mitgliedern sind wir gestartet. Sieben Monate später sind wir genau 180. Unsere Mitgliederzahl hat sich mehr als verdoppelt. Das ist für uns nicht nur ein Erfolg, sondern auch ein Auftrag, soziale Verantwortung zu übernehmen: Wir wollen einen Verein aufbauen, in dem Kinder, Jugendliche und Erwachsene ihren Platz im Team finden.',
     'Ein Auswärtsspiel beginnt lange vor dem Sprungball: Die Mannschaft muss zur Halle kommen, die Ausrüstung muss mit. Unser nächstes Ziel ist deshalb ein eigener Vereinsbulli. Mit ihm möchten wir gemeinsame Fahrten zu Spielen und Turnieren besser planen. Er soll unseren Teams helfen und die Organisation im Vereinsalltag erleichtern.',
     'Soziale Verantwortung bedeutet für uns, Teilhabe zu fördern. Mit dem Bulli wollen wir dazu beitragen, dass der Weg zum Auswärtsspiel nicht von den Fahrmöglichkeiten einzelner Familien abhängt. So möchten wir Eltern und Ehrenamtliche entlasten und das Miteinander über das Training hinaus stärken.',
     'Dafür bewerben wir uns bei Vrielmanns Vereinsaktion „Volt ihr Bares?!“ um 10.000 Euro. Die Förderung möchten wir für die Anschaffung des Fahrzeugs einsetzen. So würde aus der Unterstützung etwas, das unserem Verein über viele Spieltage hinweg zugutekommt.',
@@ -39,13 +39,17 @@ class CampaignDraftTests(unittest.TestCase):
         self.assertEqual(sum(t == 'h1' for t, _ in tags), 1)
         self.assertIn('<h1', html)
         self.assertIn(TITLE, html)
+        self.assertIn('Soziale Verantwortung · Teilhabe · Gemeinschaft', html)
+        self.assertIn('Unser Wachstum ist auch ein Auftrag, Teilhabe zu fördern und Familien sowie Ehrenamtliche zu entlasten.', html)
+        self.assertIn('<h2>Mehr als ein Fahrzeug: Teilhabe fördern</h2>', html)
+        self.assertIn('<p class="social-highlight">Soziale Verantwortung bedeutet für uns, Teilhabe zu fördern.', html)
 
     def test_approved_article_copy_and_supplied_growth_facts_are_complete(self):
         html = DRAFT.read_text()
         body = re.search(r'<div class="prose[^>]*>(.*?)</div>', html, re.S)
         self.assertIsNotNone(body)
         assert body is not None
-        paragraphs = re.findall(r'<p>(.*?)</p>', body.group(1), re.S)
+        paragraphs = re.findall(r'<p(?:\s+class="[^"]*")?>(.*?)</p>', body.group(1), re.S)
         self.assertEqual(paragraphs, PARAGRAPHS)
         self.assertIn('>88<', html)
         self.assertIn('>180<', html)
