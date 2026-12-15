@@ -8,7 +8,7 @@ DRAFT = ROOT / 'entwuerfe' / 'vrielmann-bulli.html'
 SLUG = 'entwuerfe/vrielmann-bulli.html'
 TITLE = 'Von 88 auf 180: Unsere Energie braucht einen Vereinsbulli'
 PARAGRAPHS = [
-    'Mit 88 Mitgliedern sind wir gestartet. Sieben Monate später sind wir genau 180. Unsere Mitgliederzahl hat sich mehr als verdoppelt. Das ist für uns nicht nur ein Erfolg, sondern auch ein Auftrag, soziale Verantwortung zu übernehmen: Wir wollen einen Verein aufbauen, in dem Kinder, Jugendliche und Erwachsene ihren Platz im Team finden.',
+    'Beim Vereinswechsel waren wir 88 Mitglieder. Sieben Monate später sind wir genau 180. Unsere Mitgliederzahl hat sich mehr als verdoppelt. Das ist für uns nicht nur ein Erfolg, sondern auch ein Auftrag, soziale Verantwortung zu übernehmen: Wir wollen einen Verein aufbauen, in dem Kinder, Jugendliche und Erwachsene ihren Platz im Team finden.',
     'Ein Auswärtsspiel beginnt lange vor dem Sprungball: Die Mannschaft muss zur Halle kommen, die Ausrüstung muss mit. Unser nächstes Ziel ist deshalb ein eigener Vereinsbulli. Mit ihm möchten wir gemeinsame Fahrten zu Spielen und Turnieren besser planen. Er soll unseren Teams helfen und die Organisation im Vereinsalltag erleichtern.',
     'Soziale Verantwortung bedeutet für uns, Teilhabe zu fördern. Mit dem Bulli wollen wir dazu beitragen, dass der Weg zum Auswärtsspiel nicht von den Fahrmöglichkeiten einzelner Familien abhängt. So möchten wir Eltern und Ehrenamtliche entlasten und das Miteinander über das Training hinaus stärken.',
     'Dafür bewerben wir uns bei Vrielmanns Vereinsaktion „Volt ihr Bares?!“ um 10.000 Euro. Die Förderung möchten wir für die Anschaffung des Fahrzeugs einsetzen. So würde aus der Unterstützung etwas, das unserem Verein über viele Spieltage hinweg zugutekommt.',
@@ -52,6 +52,8 @@ class CampaignDraftTests(unittest.TestCase):
         paragraphs = re.findall(r'<p(?:\s+class="[^"]*")?>(.*?)</p>', body.group(1), re.S)
         self.assertEqual(paragraphs, PARAGRAPHS)
         self.assertIn('>88<', html)
+        self.assertIn('Mitglieder beim Vereinswechsel', html)
+        self.assertNotIn('Mitglieder beim Start', html)
         self.assertIn('>180<', html)
         self.assertIn('7 Monate', html)
         self.assertIn('10.000 Euro', html)
