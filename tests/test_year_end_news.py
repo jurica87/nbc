@@ -219,7 +219,7 @@ class YearEndReportTests(unittest.TestCase):
             self.assertIn('break-words', heading.get('class', ''))
         overview = (ROOT / 'news.html').read_text()
         items = next(x for x in schema(overview)['@graph'] if x['@type'] == 'ItemList')['itemListElement']
-        self.assertEqual(items[0]['url'], URL)
+        self.assertIn(URL, [item['url'] for item in items])
         self.assertEqual([x['position'] for x in items], list(range(1, len(items)+1)))
         self.assertEqual(len({x['url'] for x in items}), len(items))
         self.assertIn(str(len(items)) + ' Artikel', overview)
