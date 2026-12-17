@@ -40,3 +40,21 @@
   .campaign-watch { padding: 1.25rem; }
   .campaign-button { padding: .85rem 1rem; font-size: .95rem; }
 }
+
+/* Organizer acknowledgement; original white/turquoise artwork on a dark surface. */
+.campaign-organizer-brand { display: block; max-width: 100%; margin-bottom: 1.75rem; border-radius: .25rem; }
+.campaign-reel-panel .campaign-organizer-logo, .campaign-organizer .campaign-organizer-logo { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; object-fit: contain; }
+.campaign-organizer-thanks { border-top: 1px solid #6b587c; padding-top: 1.5rem; margin-top: 1.5rem; text-align: left; }
+.campaign-organizer-thanks h3 { font: 700 1.5rem/1.3 Oswald, sans-serif; margin-bottom: .75rem; }
+.campaign-organizer-thanks p, .campaign-organizer > p { font-size: .95rem; line-height: 1.75; color: #e7e0ef; margin-bottom: 1rem; }
+.campaign-organizer-link { width: 100%; margin-top: .5rem; }
+.campaign-organizer { padding: 2rem; background: #292537; border: 1px solid #7457a3; color: #fff; border-radius: 1rem; margin-bottom: 2rem; }
+.campaign-organizer-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; }
+.campaign-organizer-header h2 { font: 700 1.8rem/1.3 Oswald, sans-serif; }
+.campaign-organizer-header .campaign-organizer-brand { margin: 0; }
+.campaign-organizer-brand:focus-visible { outline: 3px solid #ffb080; outline-offset: 6px; }
+@media (max-width: 640px) {
+  .campaign-organizer-header { grid-template-columns: minmax(0, 1fr); }
+  .campaign-organizer-header .campaign-organizer-brand { order: -1; max-width: 280px; }
+}
+@media (max-width: 380px) { .campaign-organizer { padding: 1.25rem; } }
