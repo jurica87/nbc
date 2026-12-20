@@ -116,7 +116,7 @@ test('Instagram prepares a public JPEG before click and shares only the file, no
     };
     const navigator = { canShare(data) { requested = data; return data.files[0].type === 'image/jpeg'; }, async share(data) { payload = data; } };
     assert.equal(await sharing.mountInstagram(document, navigator, fetchImage, PublicImageFile), true);
-    assert.equal(fetched.url, './images/camp2027-poster-original.jpg');
+    assert.equal(fetched.url, './images/camp2027-flyer-original.jpg');
     assert.equal(fetched.options.credentials, 'omit');
     assert.equal(fetched.options.mode, 'same-origin');
     assert.equal(elements['camp-share-instagram'].hidden, false);

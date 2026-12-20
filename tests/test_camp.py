@@ -86,17 +86,17 @@ class CampTests(unittest.TestCase):
         poster = posters[0]
         self.assertEqual(poster.get('loading'), 'lazy')
         self.assertTrue(poster.get('alt'))
-        self.assertEqual((poster.get('width'), poster.get('height')), ('720', '900'))
+        self.assertEqual((poster.get('width'), poster.get('height')), ('720', '1018'))
         self.assertIn('360w', poster.get('srcset', ''))
         self.assertIn('720w', poster.get('srcset', ''))
         self.assertLess(html.index('class="intro wrap"'), html.index('class="camp-poster-image"'))
         self.assertLess(html.index('class="camp-poster-image"'), html.index('id="anmeldung"'))
         self.assertIn('Plakat vergrößern', html)
         self.assertIn('Für die Anmeldung gelten die Jahrgänge 2010–2018.', html)
-        for name in ['camp2027-poster-360.webp', 'camp2027-poster-720.webp', 'camp2027-poster-original.jpg']:
+        for name in ['camp2027-flyer-360.webp', 'camp2027-flyer-720.webp', 'camp2027-flyer-original.jpg']:
             self.assertIn('./images/' + name, html)
             self.assertTrue((ROOT / 'images' / name).is_file())
-        original_links = [a for t, a in tags if t == 'a' and a.get('href') == './images/camp2027-poster-original.jpg']
+        original_links = [a for t, a in tags if t == 'a' and a.get('href') == './images/camp2027-flyer-original.jpg']
         self.assertGreaterEqual(len(original_links), 1)
         self.assertTrue(all(a.get('target') == '_blank' and 'noopener' in a.get('rel', '') for a in original_links))
 
@@ -155,7 +155,7 @@ class CampTests(unittest.TestCase):
         self.assertNotIn('Instagram / Link', html)
         self.assertIn('Instagram: Bild teilen', html)
         self.assertIn('id="camp-instagram-download"', html)
-        self.assertIn('href="./images/camp2027-poster-original.jpg" download="NBC-Camp-2027-Instagram.jpg"', html)
+        self.assertIn('href="./images/camp2027-flyer-original.jpg" download="NBC-Camp-2027-Instagram.jpg"', html)
         self.assertIn('nicht erzwingen', html)
         self.assertIn('id="camp-instagram-help"', html)
         self.assertIn('aria-describedby="camp-instagram-help"', html)

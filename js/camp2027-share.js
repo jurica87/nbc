@@ -13,7 +13,7 @@
     function getShareData() {
         return {
             title: '1. NBC Jugend Basketballcamp 2027',
-            text: '1. NBC Jugend Basketballcamp am 30. und 31. Januar 2027 im Gymnasium Nordhorn. Jahrgänge 2010–2018 · Kostenbeitrag 69 €.',
+            text: '1. NBC Jugend Basketballcamp am 30. und 31. Januar 2027 im Gymnasium Nordhorn. Für Anfänger, Fortgeschrittene und alle, die Basketball einfach mal ausprobieren möchten. Vorkenntnisse sind nicht nötig. Jahrgänge 2010–2018 · Kostenbeitrag 69 €.',
             url: 'https://nbc-nordhorn.de/Camp2027.html'
         };
     }
@@ -69,7 +69,7 @@
         if (!button || !status) return false;
         let file;
         try {
-            const response = await fetchImage('./images/camp2027-poster-original.jpg', {
+            const response = await fetchImage('./images/camp2027-flyer-original.jpg', {
                 method: 'GET', mode: 'same-origin', credentials: 'omit', cache: 'force-cache'
             });
             if (!response.ok) return false;
