@@ -66,6 +66,17 @@ h1 { margin: 0 0 24px; font-size: clamp(32px, 3.5vw, 50px); line-height: 1.12; l
 .intro h2 { margin: 0 0 20px; font-size: 30px; font-weight: 500; }
 .intro p { margin: 0 0 17px; color: var(--muted); }
 .intro strong { color: var(--ink); font-weight: 600; }
+.camp-reel { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 32px; margin-bottom: 48px; border: 1px solid #c9b8e3; border-left: 4px solid var(--orange); border-radius: 16px; background: #f2ecf8; }
+.camp-reel-copy { max-width: 650px; min-width: 0; }
+.camp-reel .eyebrow { margin-bottom: 10px; }
+.camp-reel h2 { font-size: 30px; font-weight: 500; line-height: 1.25; margin: 0 0 12px; }
+.camp-reel-copy > p:last-child { color: var(--muted); margin: 0; }
+.camp-reel-actions { flex-shrink: 0; max-width: 100%; }
+.camp-reel-actions .button { max-width: 100%; }
+.camp-reel-actions svg { flex-shrink: 0; }
+.camp-reel-note { font-size: 12px; color: var(--muted); max-width: 290px; margin: 12px 0 0; }
+@media (max-width: 960px) { .camp-reel { flex-direction: column; align-items: flex-start; gap: 20px; } }
+@media (max-width: 700px) { .camp-reel { padding: 22px 18px; margin-bottom: 38px; } .camp-reel h2 { font-size: 26px; } }
 .camp-information { position: relative; padding: 28px 32px; margin-bottom: 64px; border: 2px solid var(--purple); border-radius: 16px; background: var(--paper); box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--orange), 0 16px 36px #30213f14; overflow: hidden; }
 .camp-information .ticket-banner { margin-bottom: 24px; }
 .camp-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
