@@ -14,7 +14,11 @@
     <script>
         tailwind.config = { theme: { extend: { colors: { nbc: { orange: '#F2722C', purple: '#7457A3', dark: '#111111', darker: '#f5f5f7' } }, fontFamily: { sans: ['Roboto', 'sans-serif'], heading: ['Oswald', 'sans-serif'] } } } }
     </script>
-    <style>body { background-color: #f8f9fa; color: #e5e5e5; } h2 { color: #fff; margin-top: 2rem; margin-bottom: 0.5rem; font-family: 'Oswald'; font-size: 1.5rem; }
+    <style>
+        body { background-color: #f8f9fa; color: #1a1a2e; }
+        .privacy-content h1 { font-size: clamp(1.75rem, 6vw, 3rem); line-height: 1.2; overflow-wrap: anywhere; }
+        .privacy-content h2 { color: #1a1a2e; margin-top: 2rem; margin-bottom: 0.5rem; font-family: 'Oswald', sans-serif; font-size: 1.5rem; line-height: 1.35; }
+        .privacy-content a { color: #68418f; text-decoration: underline; overflow-wrap: anywhere; }
         /* Mitglied Werden Button Animation */
         @keyframes glow-pulse {
             0%, 100% { 
@@ -56,6 +60,7 @@
         }
     </style>
 <link rel="stylesheet" href="./css/cookie-consent.css">
+<link rel="stylesheet" href="./css/member-cta.css?v=mobile-flow-1">
 </head>
 <body class="flex flex-col min-h-screen">
 
@@ -116,7 +121,7 @@
     </nav>
 
 
-    <main class="flex-grow max-w-3xl mx-auto w-full px-6 py-16">
+    <main class="privacy-content flex-grow max-w-3xl mx-auto w-full px-6 py-16">
         <h1 class="text-4xl md:text-5xl font-heading font-bold text-[#1a1a2e] mb-8 border-l-4 border-nbc-purple pl-4">DATENSCHUTZERKLÄRUNG</h1>
         
         <div class="space-y-6 text-[#4a4a5a] leading-relaxed">
@@ -126,10 +131,12 @@
             <p><strong>Allgemeine Hinweise:</strong> Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen.</p>
             <p><strong>Datenerfassung:</strong> Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Impressum dieser Website entnehmen.</p>
 
-            <h2>2. Hosting</h2>
-            <p>Wir hosten die Inhalte unserer Website bei folgendem Anbieter:<br>
-            [Name des Hosters wird eingetragen]<br>
-            Der Provider erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt (Browsertyp, Uhrzeit, IP-Adresse). Dies dient der technischen Sicherheit der Seite.</p>
+            <h2>2. Hosting und Anbieterangaben</h2>
+            <p><strong>Anbieter laut Vereinsangaben:</strong><br>
+            checkdomain GmbH<br>
+            Große Burgstraße 27/29<br>
+            23552 Lübeck</p>
+            <p><strong>Technische Bereitstellung:</strong> Die Inhalte dieser Website werden über GitHub Pages ausgeliefert. Beim Besuch einer GitHub-Pages-Website wird die IP-Adresse durch GitHub zu Sicherheitszwecken protokolliert und gespeichert. Weitere Informationen finden Sie in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.</p>
 
             <h2>3. Allgemeine Hinweise und Pflichtinformationen</h2>
             <p><strong>Verantwortliche Stelle:</strong><br>
@@ -148,7 +155,7 @@
     <footer class="bg-[#f8f9fa] py-6 text-center text-xs text-[#8a8a9a] border-t border-[#e0e0e5]">
         &copy; 2026 NBC Baskets Nordhorn
     </footer>
-    <a href="https://jurica87.github.io/nbc/Mitgliedschaft.html" class="member-btn">
+    <a href="./Mitgliedschaft.html" class="member-btn">
         Mitglied Werden
     </a>
 <script src="./js/cookie-consent.js"></script>

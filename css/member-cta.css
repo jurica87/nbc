@@ -1,0 +1,32 @@
+/* Keep membership available without covering mobile page content.
+   Desktop retains the existing floating control. Shared by home and privacy. */
+.member-btn:focus-visible {
+    outline: 3px solid #68418f;
+    outline-offset: 4px;
+}
+
+@media (max-width: 1023px) {
+    .member-btn {
+        position: static;
+        display: table;
+        width: fit-content;
+        max-width: calc(100% - 32px);
+        min-height: 44px;
+        margin: 16px 16px max(24px, env(safe-area-inset-bottom));
+        padding: 10px 18px;
+        font-size: 14px;
+        line-height: 20px;
+        text-align: center;
+        background: #68418f;
+        color: #fff;
+        z-index: auto;
+        animation: none;
+        transform: none;
+        box-shadow: 0 3px 10px rgba(104, 65, 143, 0.2);
+    }
+
+    .member-btn:hover,
+    .member-btn:focus-visible {
+        transform: none;
+    }
+}
